@@ -1,0 +1,24 @@
+{
+  "hub": { "version": "1.0.0" },
+  "apps": [
+    {
+      "id": "taskbar-eta",
+      "name": "TaskbarETA",
+      "summary": "Shows your Wolt, Bolt Food or Yango countdown on the taskbar. Copy a tracking link to start it.",
+      "version": "2.0.0",
+      "exe": "TaskbarETA.exe",
+      "runValue": "TaskbarETA",
+      "homepage": "https://github.com/masterbatesai/small-apps/tree/main/apps/taskbar-eta"
+    },
+    {
+      "id": "taskbar-volume",
+      "name": "Taskbar Volume",
+      "summary": "Scroll over an app's button on the taskbar to change the volume of just that app.",
+      "version": "1.0.0",
+      "exe": "TaskbarVolumeControl.exe",
+      "runValue": "TaskbarVolumeControl",
+      "homepage": "https://github.com/masterbatesai/small-apps/tree/main/apps/taskbar-volume",
+      "credit": "Based on TaskbarVolumeControl by srmrkN"
+    }
+  ]
+}

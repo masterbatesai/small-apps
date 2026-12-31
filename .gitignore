@@ -1,0 +1,7 @@
+bin/
+obj/
+built/
+dist/
+__pycache__/
+*.exe
+*.res

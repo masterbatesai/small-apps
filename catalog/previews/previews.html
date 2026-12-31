@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8">
+<!-- Source for the preview pictures and the hub icon. Render each element at 3x: see tools/render-previews.py -->
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:"Segoe UI Variable Text","Segoe UI","Open Sans",sans-serif;background:#777;padding:20px;display:grid;gap:20px;justify-items:start}
+.scene{width:236px;height:116px;position:relative;overflow:hidden;color:#fff}
+.bar{position:absolute;left:0;right:0;bottom:0;height:46px;background:#303745;border-top:1px solid #ffffff1c}
+.btn{position:absolute;width:26px;height:26px;border-radius:6px;bottom:10px}
+.under{position:absolute;height:3px;width:12px;border-radius:2px;bottom:3px;background:#5cc6dd}
+/* TaskbarETA */
+#taskbar-eta{background:#5d7197}
+#taskbar-eta .pill{position:absolute;left:14px;bottom:5px;height:36px;width:122px;border-radius:6px;background:#ffffff24;border:1px solid #ffffff1f}
+#taskbar-eta svg.ring{position:absolute;left:8px;top:6px}
+#taskbar-eta b{position:absolute;left:39px;top:2px;font-size:14px;font-weight:600}
+#taskbar-eta small{position:absolute;left:39px;top:18px;font-size:10.5px;color:#d3d7de}
+/* Taskbar Volume */
+#taskbar-volume{background:#1c8495}
+#taskbar-volume .fly{position:absolute;left:18px;top:11px;width:200px;height:50px;border-radius:8px;background:#2c2c2c;border:1px solid #ffffff1c;box-shadow:0 3px 10px #0005}
+#taskbar-volume .ic{position:absolute;left:12px;top:9px;width:14px;height:14px;border-radius:4px;background:#f0a13a}
+#taskbar-volume .nm{position:absolute;left:33px;top:7px;font-size:12px}
+#taskbar-volume .pc{position:absolute;right:12px;top:4px;font-size:15px;font-weight:600}
+#taskbar-volume .tr{position:absolute;left:12px;right:12px;top:34px;height:4px;border-radius:2px;background:#ffffff50}
+#taskbar-volume .fl{position:absolute;left:0;top:0;height:4px;width:64%;border-radius:2px;background:#5cc6dd}
+#taskbar-volume .kn{position:absolute;left:calc(64% - 7px);top:-5px;width:14px;height:14px;border-radius:7px;background:#5cc6dd;border:4px solid #454545}
+/* hub icon */
+#icon{width:256px;height:256px}
+</style>
+<div class="scene" id="taskbar-eta"><div class="bar">
+  <div class="pill"><svg class="ring" width="23" height="23" viewBox="0 0 23 23"><circle cx="11.5" cy="11.5" r="9.6" fill="none" stroke="#ffffff38" stroke-width="2.6"/><circle cx="11.5" cy="11.5" r="9.6" fill="none" stroke="#009de0" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="39 100" transform="rotate(-90 11.5 11.5)"/><circle cx="11.5" cy="11.5" r="2.5" fill="#009de0"/></svg><b>12:40</b><small>On the way</small></div>
+  <i class="btn" style="left:152px;background:#5b677d"></i><i class="btn" style="left:184px;background:#5b677d"></i><i class="btn" style="left:216px;background:#5b677d"></i></div></div>
+<div class="scene" id="taskbar-volume"><div class="fly"><i class="ic"></i><span class="nm">Music</span><span class="pc">64%</span><div class="tr"><i class="fl"></i><i class="kn"></i></div></div>
+  <div class="bar"><i class="btn" style="left:73px;background:#5b677d"></i><i style="position:absolute;left:100px;bottom:5px;width:36px;height:36px;border-radius:6px;background:#ffffff1f"></i><i class="btn" style="left:105px;background:#f0a13a"></i><i class="under" style="left:112px;bottom:1px"></i><i class="btn" style="left:137px;background:#5b677d"></i>
+  <svg style="position:absolute;left:119px;bottom:2px" width="15" height="22" viewBox="0 0 15 22"><path d="M1 1v16l4-3.6 2.7 6.4 3-1.3L8 12.300h5.500z" fill="#fff" stroke="#303745" stroke-width="1.200" stroke-linejoin="round"/></svg></div></div>
+<svg id="icon" viewBox="0 0 256 256"><rect width="256" height="256" rx="58" fill="#2b3342"/><rect x="34" y="176" width="188" height="26" rx="13" fill="#eef1f6"/><rect x="44" y="104" width="50" height="50" rx="13" fill="#5cc6dd"/><rect x="103" y="62" width="50" height="50" rx="13" fill="#f0a13a"/><rect x="162" y="104" width="50" height="50" rx="13" fill="#8fa6d6"/></svg>

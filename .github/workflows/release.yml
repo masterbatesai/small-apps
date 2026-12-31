@@ -1,0 +1,53 @@
+name: Release
+
+# Push a tag like v1.0.0 and this builds every app, then publishes one release with
+# SmallApps.exe, a zip per app and catalog.json (the list the hub reads).
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build Small Apps
+        shell: cmd
+        run: cmd /c hub\build.bat && mkdir built && move hub\SmallApps.exe built\
+
+      - name: Build TaskbarETA
+        shell: cmd
+        run: cmd /c apps\taskbar-eta\build.bat && mkdir built\taskbar-eta && move apps\taskbar-eta\TaskbarETA.exe built\taskbar-eta\
+
+      - name: Build Taskbar Volume
+        shell: cmd
+        run: dotnet publish apps\taskbar-volume -c Release -p:DebugType=none -o built\taskbar-volume && copy apps\taskbar-volume\NOTICE.txt built\taskbar-volume\
+
+      - name: Package
+        run: python tools/pack.py --built built --out dist --tag ${{ github.ref_type == 'tag' && github.ref_name || 'test' }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: small-apps
+          path: dist
+
+      - name: Publish the release
+        if: github.ref_type == 'tag'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # Uploads as a draft first, so "latest" never points at a half-uploaded release.
+        run: |
+          gh release create "$GITHUB_REF_NAME" --draft --title "Small Apps $GITHUB_REF_NAME" --notes-file RELEASE_NOTES.md dist/*
+          gh release edit "$GITHUB_REF_NAME" --draft=false --latest
